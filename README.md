@@ -58,7 +58,7 @@ fpa.sql  ──build_db.py──►  fpa.db (SQLite star schema)  ──SQL─�
 ## Run it
 
 ```bash
-pip install streamlit pandas
+pip install -r requirements.txt
 python build_db.py          # creates fpa.db
 streamlit run dashboard.py  # opens the dashboard
 ```

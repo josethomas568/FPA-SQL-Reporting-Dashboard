@@ -80,7 +80,7 @@ SELECT d.dept_name AS Department,
 FROM fact_financials f JOIN dim_department d ON f.dept_id=d.dept_id
 GROUP BY d.dept_name ORDER BY "Variance ($)" DESC
 """)
-st.dataframe(dept, use_container_width=True, hide_index=True)
+st.dataframe(dept, width="stretch", hide_index=True)
 
 # ---- Top variances (sign-aware) ----
 st.subheader("Largest Line-Item Variances")
@@ -97,4 +97,4 @@ JOIN dim_account a ON f.account_id=a.account_id
 JOIN dim_department d ON f.dept_id=d.dept_id
 ORDER BY ABS(f.actual-f.budget) DESC LIMIT 10
 """)
-st.dataframe(top, use_container_width=True, hide_index=True)
+st.dataframe(top, width="stretch", hide_index=True)
